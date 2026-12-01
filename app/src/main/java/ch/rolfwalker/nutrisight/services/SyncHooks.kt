@@ -6,5 +6,6 @@ import android.content.Context
 object SyncHooks {
     fun installAll(context: Context) {
         // e.g. SyncCoordinator.register { WidgetUpdater.updateAll(it) }
+        FastingFeature.install(context) // reminders, fasting notifications, meal ends fast
     }
 }
