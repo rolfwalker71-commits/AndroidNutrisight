@@ -11,5 +11,6 @@ object SyncHooks {
             ch.rolfwalker.nutrisight.tiles.Tiles.refresh(it)
         }
         ch.rolfwalker.nutrisight.capture.CaptureModule.install()
+        FastingFeature.install(context) // reminders, fasting notifications, meal ends fast
     }
 }
