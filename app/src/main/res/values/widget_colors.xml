@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Backgrounds of the static app shortcut icons (NutriSight brand / area colors). -->
+    <color name="shortcut_water">#FF33ADF2</color>
+    <color name="shortcut_capture">#FF1FB878</color>
+    <color name="shortcut_fasting">#FF805EF2</color>
+</resources>

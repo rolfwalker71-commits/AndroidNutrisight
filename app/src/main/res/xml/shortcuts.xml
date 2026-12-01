@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Static app shortcuts (long-press the app icon), port of NutriSightShortcuts (iOS App Shortcuts). -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="water"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_water"
+        android:shortcutShortLabel="@string/shortcut_water">
+        <intent
+            android:action="ch.rolfwalker.nutrisight.action.ADD_WATER"
+            android:targetPackage="ch.rolfwalker.nutrisight"
+            android:targetClass="ch.rolfwalker.nutrisight.widget.ShortcutActionActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="photo"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_photo"
+        android:shortcutShortLabel="@string/shortcut_photo">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="nutrisight://capture/photo"
+            android:targetPackage="ch.rolfwalker.nutrisight"
+            android:targetClass="ch.rolfwalker.nutrisight.ui.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="fast_start"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_fast_start"
+        android:shortcutShortLabel="@string/shortcut_fast_start">
+        <intent
+            android:action="ch.rolfwalker.nutrisight.action.START_FAST"
+            android:targetPackage="ch.rolfwalker.nutrisight"
+            android:targetClass="ch.rolfwalker.nutrisight.widget.ShortcutActionActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="fast_end"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_fast_end"
+        android:shortcutShortLabel="@string/shortcut_fast_end">
+        <intent
+            android:action="ch.rolfwalker.nutrisight.action.END_FAST"
+            android:targetPackage="ch.rolfwalker.nutrisight"
+            android:targetClass="ch.rolfwalker.nutrisight.widget.ShortcutActionActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="describe"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_describe"
+        android:shortcutShortLabel="@string/shortcut_describe">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="nutrisight://capture/text"
+            android:targetPackage="ch.rolfwalker.nutrisight"
+            android:targetClass="ch.rolfwalker.nutrisight.ui.MainActivity" />
+    </shortcut>
+</shortcuts>

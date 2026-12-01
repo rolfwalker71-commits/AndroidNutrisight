@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Widgets (TodayWidget, WaterWidget, FastingWidget on iOS) -->
+    <string name="widget_today">Tagesübersicht</string>
+    <string name="widget_today_desc">Kalorienring, Makros und Mahlzeiten des heutigen Tages.</string>
+    <string name="widget_today_lock_rect">Tagesübersicht · Sperrbildschirm</string>
+    <string name="widget_today_lock_circle">Tagesübersicht · rund</string>
+    <string name="widget_today_lock_desc">Verbleibende Kalorien und Makros des heutigen Tages.</string>
+    <string name="widget_water">Wasser</string>
+    <string name="widget_water_desc">Trinkmenge des Tages mit Schnellerfassung per Tipp.</string>
+    <string name="widget_water_lock_circle">Wasser · rund</string>
+    <string name="widget_water_lock_desc">Trinkmenge des Tages.</string>
+    <string name="widget_fasting">Intervallfasten</string>
+    <string name="widget_fasting_desc">Fastenphase oder Essfenster mit Timer und Fortschritt.</string>
+    <string name="widget_fasting_lock_rect">Intervallfasten · Sperrbildschirm</string>
+    <string name="widget_fasting_lock_circle">Intervallfasten · rund</string>
+
+    <!-- Quick settings tiles (Control Center controls on iOS) -->
+    <string name="tile_water">Wasser +250 ml</string>
+    <string name="tile_barcode">Barcode scannen</string>
+    <string name="tile_fasting">Intervallfasten</string>
+
+    <!-- App shortcuts (NutriSightShortcuts on iOS) -->
+    <string name="shortcut_water">Wasser erfassen</string>
+    <string name="shortcut_photo">Mahlzeit fotografieren</string>
+    <string name="shortcut_fast_start">Fasten starten</string>
+    <string name="shortcut_fast_end">Fasten beenden</string>
+    <string name="shortcut_describe">Mahlzeit beschreiben</string>
+</resources>
