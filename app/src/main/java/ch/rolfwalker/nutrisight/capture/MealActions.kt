@@ -18,9 +18,22 @@ object MealActions {
     /** Hooks run after a meal was saved (memory learning, fasting "meal logged"). Set by feature modules. */
     val onMealSaved = mutableListOf<(Meal) -> Unit>()
 
+    /**
+     * True while [onMealSaved] hooks run for a meal that did not exist before (iOS only learns / ends a fast for
+     * new meals, not for edits). Hooks can read it.
+     */
+    var savingNewMeal: Boolean = false
+        private set
+
     fun save(meal: Meal, photo: ByteArray? = null) {
+        val isNew = Store.meal(meal.id) == null
         Store.upsertMeal(meal, photo)
-        onMealSaved.forEach { runCatching { it(meal) } }
+        savingNewMeal = isNew
+        try {
+            onMealSaved.forEach { runCatching { it(meal) } }
+        } finally {
+            savingNewMeal = false
+        }
     }
 
     fun delete(meal: Meal) = Store.deleteMeal(meal.id)

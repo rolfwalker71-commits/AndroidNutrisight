@@ -6,5 +6,6 @@ import android.content.Context
 object SyncHooks {
     fun installAll(context: Context) {
         // e.g. SyncCoordinator.register { WidgetUpdater.updateAll(it) }
+        ch.rolfwalker.nutrisight.capture.CaptureModule.install()
     }
 }
