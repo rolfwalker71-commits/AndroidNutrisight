@@ -25,6 +25,12 @@ object HealthSync {
         ch.rolfwalker.nutrisight.core.Store.addWeight(kg, date)
     }
 
-    /** Reads today's activity, basal energy, resting heart rate, body fat, sleep into HealthState. */
+    /** Reads today's activity, steps, basal energy, resting heart rate, body fat, workouts into HealthState. */
     suspend fun refreshToday(context: Context) {}
+
+    /** Active kcal burnt on [day] (HealthKitManager.activeKcal(on:)). */
+    suspend fun activeKcal(context: Context, day: java.time.LocalDate): Double = 0.0
+
+    /** Sleep hours per night (key = day the night ends) for the last [days] days (HealthKitManager.sleepHours). */
+    suspend fun sleepHours(context: Context, days: Int): Map<java.time.LocalDate, Double> = emptyMap()
 }

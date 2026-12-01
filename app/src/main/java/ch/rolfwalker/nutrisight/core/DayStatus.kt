@@ -2,6 +2,7 @@ package ch.rolfwalker.nutrisight.core
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.time.LocalDate
@@ -18,6 +19,8 @@ object HealthState {
     var restingHeartRate by mutableStateOf<Double?>(null)
     var bodyFatPercent by mutableStateOf<Double?>(null)
     var lastSleepHours by mutableStateOf<Double?>(null)
+    var workoutsLast7Days by mutableIntStateOf(0)
+    var lastError by mutableStateOf<String?>(null)
     /** Set when Health Connect values were read the last time (epoch ms). */
     var refreshedAt by mutableStateOf<Long?>(null)
 }
