@@ -6,5 +6,7 @@ import android.content.Context
 object SyncHooks {
     fun installAll(context: Context) {
         // e.g. SyncCoordinator.register { WidgetUpdater.updateAll(it) }
+        ch.rolfwalker.nutrisight.health.HealthModule.install(context)   // Health Connect write hook, refresh, worker
+        ch.rolfwalker.nutrisight.data.DataModule.install(context)       // auto backup, incoming backup files
     }
 }
