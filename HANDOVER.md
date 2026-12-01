@@ -1,6 +1,6 @@
 # AndroidNutrisight – Übergabe
 
-Stand: 01.12.2026 19:31
+Stand: 01.12.2026 19:40
 
 ## Ziel
 Native Android-App (Kotlin, Jetpack Compose), 1:1-Nachbau der iOS-App `../../iOS/iosNutriSight`: Mahlzeiten per Foto, Barcode,
@@ -11,7 +11,10 @@ Aufbau wie `../androidShichtplanner`.
 - **Lokal:** `/Volumes/INT_SSD_VOL2/DEVELOPMENT/Android/AndroidNutrisight`
 - Befehle, Architektur und Konventionen: `CLAUDE.md`
 
-## Erledigter Stand (Version 1.0 / Build 2026120101, noch nicht veröffentlicht)
+## Erledigter Stand (Version 1.0 / Build 2026120101)
+- **Veröffentlichung:** GitHub-Release [v1.0-2026120101](https://github.com/rolfwalker71-commits/AndroidNutrisight/releases/tag/v1.0-2026120101)
+  vom 01.12.2026 mit `androidNutrisight-1.0-2026120101.apk` (29 MB) und `icon.png`; die APK liegt zusätzlich unter `apk/`.
+  Release-APK im Emulator geprüft: Onboarding, Mahlzeit speichern, Daten bleiben nach Neustart erhalten.
 - **Kern** (`core/`): Modelle wie SchemaV5, `Store` (`files/data.json`, Fotos in `files/MealPhotos`), `Settings` mit iOS-Feldnamen,
   Fasten-Zustand, TDEE, Wochenbudget, `DayStatus`.
 - **Heute** (`ui/screens/TodayScreen.kt`, `today/`): Tagesleiste, Kalorienring, Makros, Wochenbudget, Wasser, Coach-Tipp,
@@ -50,13 +53,10 @@ Aufbau wie `../androidShichtplanner`.
 - Ein gesperrter Agent-Worktree unter `.claude/worktrees/` (ignoriert) kann gelöscht werden: `git worktree remove -f -f <Pfad>`.
 
 ## Nächste Schritte
-1. Erstes Release, wenn Rolf zustimmt:
-   ```bash
-   export JAVA_HOME=$(/usr/libexec/java_home -v 21)
-   sh scripts/release.sh 2026120101 "Erste Android-Version von NutriSight"
-   ```
-2. APK auf Rolfs Handy installieren und die offenen Punkte oben durchgehen.
-3. Eine iPhone-Sicherung (Einstellungen › Daten und Sicherung) auf Android wiederherstellen und die Daten vergleichen.
+1. APK aus dem Release auf Rolfs Handy installieren und die offenen Punkte oben durchgehen.
+2. Eine iPhone-Sicherung (Einstellungen › Daten und Sicherung) auf Android wiederherstellen und die Daten vergleichen.
+
+3. Fehler beheben und mit neuer Build-Nummer veröffentlichen: `sh scripts/release.sh 2026MMDDNN "Was ist neu"`.
 
 ## Entscheidungen
 - **Kein iCloud:** Sicherung als JSON in einen selbst gewählten Ordner (z. B. Google Drive). Den iPad-Ansehen-Modus gibt es nicht.
