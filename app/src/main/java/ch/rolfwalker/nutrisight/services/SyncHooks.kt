@@ -12,5 +12,7 @@ object SyncHooks {
         }
         ch.rolfwalker.nutrisight.capture.CaptureModule.install()
         FastingFeature.install(context) // reminders, fasting notifications, meal ends fast
+        ch.rolfwalker.nutrisight.health.HealthModule.install(context)   // Health Connect write hook, refresh, worker
+        ch.rolfwalker.nutrisight.data.DataModule.install(context)       // auto backup, incoming backup files
     }
 }

@@ -31,7 +31,7 @@ object Fmt {
     private val timeF = f("HH:mm")
     private val dateTimeF = f("dd.MM.yyyy HH:mm")
     private val dayMonthF = f("dd.MM.")
-    private val weekdayShortF = f("EEEEEE")
+    private val weekdayShortF = f("EEEE")
     private val weekdayLongF = f("EEEE")
     private val fileF = DateTimeFormatter.ofPattern("yyyy-MM-dd")
 
