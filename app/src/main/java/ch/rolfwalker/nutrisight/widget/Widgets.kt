@@ -91,9 +91,8 @@ open class NutriWidget internal constructor(private val kind: WidgetKind) : Glan
             Widgets.tick.intValue
             val fasting = if (isFasting) WidgetFasting.load() else null
             val day = if (isFasting) null else WidgetDay.load()
-            // widgetURL: today / fasting. The idle fasting widget starts the fast directly (iOS opens the app there).
+            // widgetURL like iOS: fasting widgets open the fasting card, the others today.
             val tap: Action = when {
-                fasting != null && fasting.state == null -> actionRunCallback<StartFastAction>()
                 fasting != null -> actionStartActivity(QuickActions.openIntent(context, "nutrisight://fasting"))
                 else -> actionStartActivity(QuickActions.openIntent(context, "nutrisight://today"))
             }
