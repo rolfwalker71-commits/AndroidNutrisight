@@ -27,6 +27,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.window.DialogWindowProvider
+import androidx.core.view.WindowCompat
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import ch.rolfwalker.nutrisight.ui.screens.BodyScreen
@@ -82,7 +86,7 @@ fun MainTabs() {
                         selected = sel,
                         onClick = { if (sel) stacks[t.index].popToRoot() else Tabs.selected = t.index },
                         icon = { Icon(t.icon, t.title, tint = if (sel) t.color else t.color.copy(alpha = 0.75f)) },
-                        label = { Text(t.title, maxLines = 1) },
+                        label = { Text(t.title, maxLines = 1, softWrap = false, fontSize = 10.sp) },
                         colors = NavigationBarItemDefaults.colors(indicatorColor = t.color.copy(alpha = 0.15f)),
                     )
                 }
@@ -93,7 +97,7 @@ fun MainTabs() {
                     selected = false,
                     onClick = { Tabs.openCapture() },
                     icon = { Icon(Icons.Filled.AddCircle, "Erfassen", tint = Brand.accent, modifier = Modifier.size(34.dp)) },
-                    label = { Text("Erfassen", maxLines = 1) },
+                    label = { Text("Erfassen", maxLines = 1, softWrap = false, fontSize = 10.sp) },
                 )
                 tabItem(tabs[2])
                 tabItem(tabs[3])
@@ -112,6 +116,12 @@ fun MainTabs() {
             properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
         ) {
             val stack = remember(action) { NavStack() }
+            // Dark status bar icons on the light sheet (the dialog window does not inherit the activity's setting).
+            val view = LocalView.current
+            val dark = Tok.dark
+            androidx.compose.runtime.SideEffect {
+                (view.parent as? DialogWindowProvider)?.window?.let { WindowCompat.getInsetsController(it, view).isAppearanceLightStatusBars = !dark }
+            }
             Box(Modifier.fillMaxSize().background(Tok.background)) {
                 NavHostStack(stack) { CaptureHubScreen(initial = action, arg = Tabs.captureArg, onClose = { Tabs.capture = null }) }
             }
