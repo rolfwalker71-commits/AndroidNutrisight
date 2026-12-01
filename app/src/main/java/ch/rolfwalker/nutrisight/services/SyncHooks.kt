@@ -6,5 +6,9 @@ import android.content.Context
 object SyncHooks {
     fun installAll(context: Context) {
         // e.g. SyncCoordinator.register { WidgetUpdater.updateAll(it) }
+        SyncCoordinator.register {
+            ch.rolfwalker.nutrisight.widget.Widgets.updateAll(it)
+            ch.rolfwalker.nutrisight.tiles.Tiles.refresh(it)
+        }
     }
 }

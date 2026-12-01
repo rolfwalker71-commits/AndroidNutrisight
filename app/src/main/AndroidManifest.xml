@@ -44,11 +44,88 @@
                 <data android:mimeType="application/json" />
             </intent-filter>
             <!-- MANIFEST-MAIN-ACTIVITY -->
+            <!-- widgets: static app shortcuts (NutriSightShortcuts on iOS) -->
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
 
         <receiver android:name=".update.InstallReceiver" android:exported="false" />
 
         <!-- MANIFEST-COMPONENTS (features add here) -->
+
+        <!-- widgets: Glance widgets (home and lock screen), refresh tick, shortcut trampoline, quick settings tiles -->
+        <receiver android:name=".widget.TodayWidgetReceiver" android:exported="true" android:label="@string/widget_today">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_today" />
+        </receiver>
+        <receiver android:name=".widget.TodayLockRectWidgetReceiver" android:exported="true" android:label="@string/widget_today_lock_rect">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_today_lock_rect" />
+        </receiver>
+        <receiver android:name=".widget.TodayLockCircleWidgetReceiver" android:exported="true" android:label="@string/widget_today_lock_circle">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_today_lock_circle" />
+        </receiver>
+        <receiver android:name=".widget.WaterWidgetReceiver" android:exported="true" android:label="@string/widget_water">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_water" />
+        </receiver>
+        <receiver android:name=".widget.WaterLockCircleWidgetReceiver" android:exported="true" android:label="@string/widget_water_lock_circle">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_water_lock_circle" />
+        </receiver>
+        <receiver android:name=".widget.FastingWidgetReceiver" android:exported="true" android:label="@string/widget_fasting">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_fasting" />
+        </receiver>
+        <receiver android:name=".widget.FastingLockRectWidgetReceiver" android:exported="true" android:label="@string/widget_fasting_lock_rect">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_fasting_lock_rect" />
+        </receiver>
+        <receiver android:name=".widget.FastingLockCircleWidgetReceiver" android:exported="true" android:label="@string/widget_fasting_lock_circle">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_fasting_lock_circle" />
+        </receiver>
+        <receiver android:name=".widget.WidgetTickReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <activity
+            android:name=".widget.ShortcutActionActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <service
+            android:name=".tiles.WaterTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_widget_drop"
+            android:label="@string/tile_water"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+        </service>
+        <service
+            android:name=".tiles.BarcodeTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_widget_barcode"
+            android:label="@string/tile_barcode"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+        </service>
+        <service
+            android:name=".tiles.FastingTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_widget_timer"
+            android:label="@string/tile_fasting"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true" />
+        </service>
 
         <provider
             android:name="androidx.core.content.FileProvider"
