@@ -6,13 +6,10 @@ import android.content.Context
 object SyncHooks {
     fun installAll(context: Context) {
         // e.g. SyncCoordinator.register { WidgetUpdater.updateAll(it) }
-<<<<<<< HEAD
         SyncCoordinator.register {
             ch.rolfwalker.nutrisight.widget.Widgets.updateAll(it)
             ch.rolfwalker.nutrisight.tiles.Tiles.refresh(it)
         }
-=======
         ch.rolfwalker.nutrisight.capture.CaptureModule.install()
->>>>>>> worktree-agent-ae4d6d7eced9c169c
     }
 }
