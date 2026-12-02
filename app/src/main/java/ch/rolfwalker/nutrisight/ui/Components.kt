@@ -34,6 +34,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -181,7 +182,12 @@ fun NavRow(icon: ImageVector, tint: Color, title: String, subtitle: String? = nu
 
 @Composable
 fun ToggleRow(title: String, checked: Boolean, subtitle: String? = null, enabled: Boolean = true, onChange: (Boolean) -> Unit) =
-    ListRow(title, subtitle, trailing = { Switch(checked, onChange, enabled = enabled) }, onClick = if (enabled) ({ onChange(!checked) }) else null)
+    ListRow(title, subtitle, trailing = {
+        // The Material default for a disabled switch that is on has a surface-colored thumb: invisible in dark mode.
+        Switch(checked, onChange, enabled = enabled, colors = SwitchDefaults.colors(
+            disabledCheckedThumbColor = Color.White.copy(alpha = 0.7f), disabledCheckedTrackColor = Tok.accent.copy(alpha = 0.45f),
+        ))
+    }, onClick = if (enabled) ({ onChange(!checked) }) else null)
 
 /** "Label ........ value" row. */
 @Composable

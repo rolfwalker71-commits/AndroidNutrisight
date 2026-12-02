@@ -87,7 +87,7 @@ fun MainTabs() {
                         onClick = { if (sel) stacks[t.index].popToRoot() else Tabs.selected = t.index },
                         icon = { Icon(t.icon, t.title, tint = if (sel) t.color else t.color.copy(alpha = 0.75f)) },
                         label = { Text(t.title, maxLines = 1, softWrap = false, fontSize = 10.sp) },
-                        colors = NavigationBarItemDefaults.colors(indicatorColor = t.color.copy(alpha = 0.15f)),
+                        colors = NavigationBarItemDefaults.colors(indicatorColor = t.color.copy(alpha = 0.15f), selectedTextColor = t.color),
                     )
                 }
                 tabItem(item(tabs[0]))

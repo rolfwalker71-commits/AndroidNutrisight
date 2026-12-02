@@ -1,6 +1,7 @@
 package ch.rolfwalker.nutrisight.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -40,7 +41,7 @@ private val Light = Tokens(
 private val Dark = Tokens(
     dark = true,
     background = Color.Black, card = Color(0xFF1C1C1E), label = Color.White, secondary = Color(0x99EBEBF5),
-    tertiary = Color(0x4DEBEBF5), separator = Color(0x99545458), fill = Color(0x3D787880), accent = Color(0xFF1FB878),
+    tertiary = Color(0x73EBEBF5), separator = Color(0x99545458), fill = Color(0x3D787880), accent = Color(0xFF1FB878),
     orange = Color(0xFFFF9F0A), blue = Color(0xFF0A84FF), red = Color(0xFFFF453A), purple = Color(0xFFBF5AF2),
     teal = Color(0xFF40C8E0), green = Color(0xFF30D158), indigo = Color(0xFF5E5CE6), mint = Color(0xFF63E6E2),
     cyan = Color(0xFF64D2FF), pink = Color(0xFFFF375F), yellow = Color(0xFFFFD60A), gray = Color(0xFF8E8E93), brown = Color(0xFFAC8E68),
@@ -52,16 +53,28 @@ val Tok: Tokens @Composable get() = LocalTok.current
 @Composable
 fun NutriTheme(content: @Composable () -> Unit) {
     val t = if (isSystemInDarkTheme()) Dark else Light
-    val scheme = if (t.dark) darkColorScheme(
-        primary = t.accent, background = t.background, surface = t.background, surfaceContainer = t.card,
-        surfaceContainerLow = t.card, surfaceContainerHigh = Color(0xFF2C2C2E), surfaceContainerHighest = Color(0xFF3A3A3C),
-        onSurfaceVariant = t.secondary, error = t.red, outlineVariant = t.separator,
-    ) else lightColorScheme(
-        primary = t.accent, background = t.background, surface = t.background, surfaceContainer = t.card,
-        surfaceContainerLow = t.card, surfaceContainerHigh = Color(0xFFF7F7FA), surfaceContainerHighest = Color(0xFFE5E5EA),
-        onSurfaceVariant = t.secondary, error = t.red, outlineVariant = t.separator,
+    // Every role Material components read is set here: the defaults are violet and do not match the iOS colors.
+    val container = if (t.dark) Color(0xFF1B4434) else Color(0xFFD3F1E4)
+    val onContainer = if (t.dark) Color(0xFFB8F2D7) else Color(0xFF07482F)
+    val high = if (t.dark) Color(0xFF2C2C2E) else Color(0xFFF7F7FA)
+    val highest = if (t.dark) Color(0xFF3A3A3C) else Color(0xFFE5E5EA)
+    val scheme = (if (t.dark) darkColorScheme() else lightColorScheme()).copy(
+        primary = t.accent, onPrimary = Color.White, primaryContainer = container, onPrimaryContainer = onContainer,
+        secondary = t.accent, onSecondary = Color.White, secondaryContainer = container, onSecondaryContainer = onContainer,
+        tertiary = t.accent, onTertiary = Color.White, tertiaryContainer = container, onTertiaryContainer = onContainer,
+        background = t.background, onBackground = t.label, surface = t.background, onSurface = t.label,
+        surfaceVariant = highest, onSurfaceVariant = t.secondary, surfaceTint = t.accent,
+        surfaceContainerLowest = t.card, surfaceContainerLow = t.card, surfaceContainer = t.card,
+        surfaceContainerHigh = high, surfaceContainerHighest = highest,
+        error = t.red, onError = Color.White,
+        outline = t.gray, outlineVariant = t.separator,
     )
-    CompositionLocalProvider(LocalTok provides t) { MaterialTheme(colorScheme = scheme, content = content) }
+    CompositionLocalProvider(LocalTok provides t) {
+        MaterialTheme(colorScheme = scheme) {
+            // Without a Surface the default text color is black, which is invisible in dark mode.
+            CompositionLocalProvider(LocalContentColor provides t.label, content = content)
+        }
+    }
 }
 
 /** "#E8A87C" → Color (ColorHex.swift). */
