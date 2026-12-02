@@ -1,6 +1,6 @@
 # AndroidNutrisight – Übergabe
 
-Stand: 01.12.2026 19:40
+Stand: 02.12.2026 10:11
 
 ## Ziel
 Native Android-App (Kotlin, Jetpack Compose), 1:1-Nachbau der iOS-App `../../iOS/iosNutriSight`: Mahlzeiten per Foto, Barcode,
@@ -11,10 +11,14 @@ Aufbau wie `../androidShichtplanner`.
 - **Lokal:** `/Volumes/INT_SSD_VOL2/DEVELOPMENT/Android/AndroidNutrisight`
 - Befehle, Architektur und Konventionen: `CLAUDE.md`
 
-## Erledigter Stand (Version 1.0 / Build 2026120101)
-- **Veröffentlichung:** GitHub-Release [v1.0-2026120101](https://github.com/rolfwalker71-commits/AndroidNutrisight/releases/tag/v1.0-2026120101)
-  vom 01.12.2026 mit `androidNutrisight-1.0-2026120101.apk` (29 MB) und `icon.png`; die APK liegt zusätzlich unter `apk/`.
-  Release-APK im Emulator geprüft: Onboarding, Mahlzeit speichern, Daten bleiben nach Neustart erhalten.
+## Erledigter Stand (Version 1.0 / Build 2026120201)
+- **Veröffentlichung:** GitHub-Release [v1.0-2026120201](https://github.com/rolfwalker71-commits/AndroidNutrisight/releases/tag/v1.0-2026120201)
+  vom 02.12.2026 mit `androidNutrisight-1.0-2026120201.apk` (29 MB) und `icon.png`; die APK liegt zusätzlich unter `apk/`.
+  Release-APK im Emulator gestartet (dunkel, ohne Absturz).
+- **Neu am 02.12.2026 – Dunkelmodus:** `ui/Theme.kt` setzt `LocalContentColor` (sonst schwarze Schrift ohne `Surface`) und alle
+  Farbrollen (kein Material-Violett); deaktivierte eingeschaltete Schalter sind sichtbar (`ToggleRow`).
+  Im Emulator **geprüft**: Onboarding, alle Tabs, Einstellungsseiten, Erfassen, manuell, Suche, Editor, Fasten, Dialoge;
+  Stichprobe hell. **Nicht geprüft:** Widgets, Mitteilungen, Kamera-/Analyse-Bildschirme.
 - **Kern** (`core/`): Modelle wie SchemaV5, `Store` (`files/data.json`, Fotos in `files/MealPhotos`), `Settings` mit iOS-Feldnamen,
   Fasten-Zustand, TDEE, Wochenbudget, `DayStatus`.
 - **Heute** (`ui/screens/TodayScreen.kt`, `today/`): Tagesleiste, Kalorienring, Makros, Wochenbudget, Wasser, Coach-Tipp,
@@ -46,6 +50,8 @@ Aufbau wie `../androidShichtplanner`.
 - Auf einem echten Gerät noch nicht geprüft: Kamera, Barcode, OpenAI-Analyse, Health Connect mit Freigabe, alle Mitteilungen,
   Widgets und Kacheln, Wiederherstellen einer iPhone-Sicherung.
 - Der erste Kaltstart im Emulator dauert lange (Debug-Build).
+- Im Editor bleibt unter «Speichern» ein unnötig grosser Abstand zur Tableiste.
+- Datums- und Zeitwähler folgen der Gerätesprache (auf englischem Gerät englisch).
 - Das Suchfeld bekommt beim Öffnen nicht automatisch den Fokus. Prüfen, ob iOS das tut.
 - Abweichungen von iOS, die bewusst so gebaut sind: Wischen auf Mahlzeiten (zusätzlich zum Menü), «Mahlzeit beschreiben» öffnet
   nur die Texterfassung (kein Siri-Dialog), Onboarding hat 3 statt 4 Schritte (kein Image Playground).
