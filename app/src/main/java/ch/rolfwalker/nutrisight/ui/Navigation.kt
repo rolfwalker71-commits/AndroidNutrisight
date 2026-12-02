@@ -1,6 +1,25 @@
 package ch.rolfwalker.nutrisight.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material3.NavigationBarDefaults
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -12,11 +31,7 @@ import androidx.compose.material.icons.filled.Accessibility
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -65,6 +80,46 @@ object Tabs {
 
 private data class TabDef(val index: Int, val title: String, val icon: ImageVector, val color: Color, val content: @Composable () -> Unit)
 
+/** Compact tab bar: the Material NavigationBar spaces its items so widely that "Einstellungen" gets cut off. */
+@Composable
+private fun TabBar(content: @Composable RowScope.() -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().background(Tok.card).windowInsetsPadding(NavigationBarDefaults.windowInsets).selectableGroup(),
+        content = content,
+    )
+}
+
+@Composable
+private fun RowScope.TabBarItem(
+    title: String,
+    icon: ImageVector,
+    iconTint: Color,
+    labelColor: Color,
+    modifier: Modifier,
+    indicator: Color = Color.Transparent,
+    iconSize: Dp = 24.dp,
+) {
+    // Sizes in dp: the label must not grow with the system font size, there is no room for it (same as on iOS).
+    val density = LocalDensity.current
+    val maxSize = with(density) { 11.dp.toSp() }
+    val minSize = with(density) { 8.dp.toSp() }
+    Column(
+        modifier.weight(1f).padding(horizontal = 1.dp, vertical = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(Modifier.size(width = 48.dp, height = 30.dp).background(indicator, CircleShape), contentAlignment = Alignment.Center) {
+            Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(iconSize))
+        }
+        BasicText(
+            title,
+            style = TextStyle(color = labelColor, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center),
+            maxLines = 1,
+            softWrap = false,
+            autoSize = TextAutoSize.StepBased(minFontSize = minSize, maxFontSize = maxSize, stepSize = 0.25.sp),
+        )
+    }
+}
+
 @Composable
 fun MainTabs() {
     val tabs = listOf(
@@ -77,27 +132,31 @@ fun MainTabs() {
     Scaffold(
         containerColor = Tok.background,
         bottomBar = {
-            NavigationBar(containerColor = Tok.card) {
-                fun item(t: TabDef) = t
+            TabBar {
                 @Composable
-                fun tabItem(t: TabDef) {
+                fun RowScope.tabItem(t: TabDef) {
                     val sel = Tabs.selected == t.index
-                    NavigationBarItem(
-                        selected = sel,
-                        onClick = { if (sel) stacks[t.index].popToRoot() else Tabs.selected = t.index },
-                        icon = { Icon(t.icon, t.title, tint = if (sel) t.color else t.color.copy(alpha = 0.75f)) },
-                        label = { Text(t.title, maxLines = 1, softWrap = false, fontSize = 10.sp) },
-                        colors = NavigationBarItemDefaults.colors(indicatorColor = t.color.copy(alpha = 0.15f), selectedTextColor = t.color),
+                    TabBarItem(
+                        title = t.title,
+                        icon = t.icon,
+                        iconTint = if (sel) t.color else t.color.copy(alpha = 0.75f),
+                        labelColor = if (sel) t.color else Tok.secondary,
+                        modifier = Modifier.selectable(selected = sel, role = Role.Tab) {
+                            if (sel) stacks[t.index].popToRoot() else Tabs.selected = t.index
+                        },
+                        indicator = if (sel) t.color.copy(alpha = 0.15f) else Color.Transparent,
                     )
                 }
-                tabItem(item(tabs[0]))
+                tabItem(tabs[0])
                 tabItem(tabs[1])
                 // "+" is an action, not a destination
-                NavigationBarItem(
-                    selected = false,
-                    onClick = { Tabs.openCapture() },
-                    icon = { Icon(Icons.Filled.AddCircle, "Erfassen", tint = Brand.accent, modifier = Modifier.size(34.dp)) },
-                    label = { Text("Erfassen", maxLines = 1, softWrap = false, fontSize = 10.sp) },
+                TabBarItem(
+                    title = "Erfassen",
+                    icon = Icons.Filled.AddCircle,
+                    iconTint = Brand.accent,
+                    labelColor = Tok.secondary,
+                    modifier = Modifier.clickable(role = Role.Button) { Tabs.openCapture() },
+                    iconSize = 30.dp,
                 )
                 tabItem(tabs[2])
                 tabItem(tabs[3])
