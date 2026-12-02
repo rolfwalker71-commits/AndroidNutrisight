@@ -1,6 +1,6 @@
 # AndroidNutrisight – Übergabe
 
-Stand: 02.12.2026 10:11
+Stand: 02.12.2026 12:10
 
 ## Ziel
 Native Android-App (Kotlin, Jetpack Compose), 1:1-Nachbau der iOS-App `../../iOS/iosNutriSight`: Mahlzeiten per Foto, Barcode,
@@ -11,10 +11,14 @@ Aufbau wie `../androidShichtplanner`.
 - **Lokal:** `/Volumes/INT_SSD_VOL2/DEVELOPMENT/Android/AndroidNutrisight`
 - Befehle, Architektur und Konventionen: `CLAUDE.md`
 
-## Erledigter Stand (Version 1.0 / Build 2026120201)
-- **Veröffentlichung:** GitHub-Release [v1.0-2026120201](https://github.com/rolfwalker71-commits/AndroidNutrisight/releases/tag/v1.0-2026120201)
-  vom 02.12.2026 mit `androidNutrisight-1.0-2026120201.apk` (29 MB) und `icon.png`; die APK liegt zusätzlich unter `apk/`.
-  Release-APK im Emulator gestartet (dunkel, ohne Absturz).
+## Erledigter Stand (Version 1.1 / Build 2026120202)
+- **Veröffentlichung:** GitHub-Release [v1.1-2026120202](https://github.com/rolfwalker71-commits/AndroidNutrisight/releases/tag/v1.1-2026120202)
+  vom 02.12.2026 mit `androidNutrisight-1.1-2026120202.apk` (29 MB) und `icon.png`; die APK liegt zusätzlich unter `apk/`.
+  Release-APK im Emulator installiert und gestartet (erster Bildschirm).
+- **Neu am 02.12.2026 – Menüleiste:** eigene kompakte Tableiste in `ui/Navigation.kt` (`TabBar`, `TabBarItem`) statt der
+  Material-`NavigationBar`; Beschriftungen in dp mit automatischer Verkleinerung, wachsen nicht mit der Schriftgrösse.
+  Im Emulator **geprüft** (Debug-Build): 360 dp mit Schrift 1.15, 320 dp mit Schrift 1.3 (dunkel), «+ Erfassen» öffnet.
+  **Nicht geprüft:** Rolfs Handy.
 - **Neu am 02.12.2026 – Dunkelmodus:** `ui/Theme.kt` setzt `LocalContentColor` (sonst schwarze Schrift ohne `Surface`) und alle
   Farbrollen (kein Material-Violett); deaktivierte eingeschaltete Schalter sind sichtbar (`ToggleRow`).
   Im Emulator **geprüft**: Onboarding, alle Tabs, Einstellungsseiten, Erfassen, manuell, Suche, Editor, Fasten, Dialoge;
