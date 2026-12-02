@@ -27,6 +27,6 @@ Paket `ch.rolfwalker.nutrisight`, ein Modul.
 ## Konventionen
 
 - Kein iCloud, keine Watch, keine lokale KI (Entscheide des Nutzers): Sicherung als JSON (kompatibel zum iOS-`BackupFile`) in einen gewählten Ordner, Apple Health → Health Connect, Apple Intelligence/Image Playground → nur OpenAI.
-- Version: `versionName` 1.0, `versionCode` `yyyymmddNN` in `app/build.gradle.kts`.
+- Version: `versionName` 1.1, `versionCode` `yyyymmddNN` in `app/build.gradle.kts`.
 - Signierung: `nutrisight-release.jks` + `keystore.properties` lokal, in `.gitignore`.
 - UI-Sprache nur Deutsch (Schweizer Schreibweise, kein «ß»), Texte wörtlich aus iOS übernehmen; Datum `dd.MM.yyyy`, Zeit `HH:mm`. Code-Kommentare und Commit-Messages Englisch.
