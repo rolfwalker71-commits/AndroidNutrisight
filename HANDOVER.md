@@ -1,6 +1,6 @@
 # AndroidNutrisight – Übergabe
 
-Stand: 02.12.2026 12:10
+Stand: 04.12.2026 14:56
 
 ## Ziel
 Native Android-App (Kotlin, Jetpack Compose), 1:1-Nachbau der iOS-App `../../iOS/iosNutriSight`: Mahlzeiten per Foto, Barcode,
@@ -11,10 +11,14 @@ Aufbau wie `../androidShichtplanner`.
 - **Lokal:** `/Volumes/INT_SSD_VOL2/DEVELOPMENT/Android/AndroidNutrisight`
 - Befehle, Architektur und Konventionen: `CLAUDE.md`
 
-## Erledigter Stand (Version 1.1 / Build 2026120202)
-- **Veröffentlichung:** GitHub-Release [v1.1-2026120202](https://github.com/rolfwalker71-commits/AndroidNutrisight/releases/tag/v1.1-2026120202)
-  vom 02.12.2026 mit `androidNutrisight-1.1-2026120202.apk` (29 MB) und `icon.png`; die APK liegt zusätzlich unter `apk/`.
-  Release-APK im Emulator installiert und gestartet (erster Bildschirm).
+## Erledigter Stand (Version 1.1 / Build 2026120401)
+- **Veröffentlichung:** GitHub-Release [v1.1-2026120401](https://github.com/rolfwalker71-commits/AndroidNutrisight/releases/tag/v1.1-2026120401)
+  vom 04.12.2026 mit `androidNutrisight-1.1-2026120401.apk` und `icon.png`; die APK liegt zusätzlich unter `apk/`.
+- **Neu am 04.12.2026 – Absturz Barcode-Scanner:** R8 entfernte die Konstruktoren der ML-Kit-Komponenten
+  (`BarcodeScanning.getClient` → NullPointerException, nur im Release-Build). Keep-Regeln in `app/proguard-rules.pro`.
+  Im Emulator mit Release-Build **geprüft**: Scanner öffnet, ML Kit erkennt einen EAN-13 (Testbild), Eingabe von Hand
+  findet das Produkt, Foto-Kamera öffnet. **Nicht geprüft:** Scan mit echter Kamera auf Rolfs Handy.
+- **Merke:** Neue Funktionen immer auch im Release-Build (R8) testen, nicht nur im Debug-Build.
 - **Neu am 02.12.2026 – Menüleiste:** eigene kompakte Tableiste in `ui/Navigation.kt` (`TabBar`, `TabBarItem`) statt der
   Material-`NavigationBar`; Beschriftungen in dp mit automatischer Verkleinerung, wachsen nicht mit der Schriftgrösse.
   Im Emulator **geprüft** (Debug-Build): 360 dp mit Schrift 1.15, 320 dp mit Schrift 1.3 (dunkel), «+ Erfassen» öffnet.
@@ -30,7 +34,7 @@ Aufbau wie `../androidShichtplanner`.
 - **Erfassen** (`capture/`, `ai/`, `ui/screens/capture/`): Hub, Foto (CameraX + Mediathek, bis 3 Fotos), Barcode (ML Kit),
   Beschreibung, Suche (BLV offline + Open Food Facts), manuell, Editor, KI-Kosten und Gedächtnis.
   - Manuell erfassen, speichern und die BLV-Suche sind **im Emulator geprüft**.
-  - **Nicht geprüft:** Kamera, Barcode, OpenAI-Analyse und Bilderzeugung. Dafür braucht es einen Key und ein echtes Gerät.
+  - **Nicht geprüft:** echte Kamera und Barcode auf dem Handy, OpenAI-Analyse und Bilderzeugung. Dafür braucht es einen Key und ein echtes Gerät.
 - **Statistik und Körper** (`stats/`, `ui/screens/StatsScreen.kt`, `BodyScreen.kt`): Dashboard, Diagramme, Wochenbericht,
   tatsächlicher Kalorienbedarf, Nährstofflücken, Fasten-Statistik, Schlaf und Essen, Gewichtsverlauf. Beide Tabs öffnen im
   Emulator ohne Fehler; die Diagramme sind **mit echten Daten nicht geprüft**.
