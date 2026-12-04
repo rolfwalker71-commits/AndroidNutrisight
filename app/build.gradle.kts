@@ -21,7 +21,7 @@ android {
         applicationId = "ch.rolfwalker.nutrisight"
         minSdk = 28
         targetSdk = 36
-        versionCode = 2026120202
+        versionCode = 2026120401
         versionName = "1.1"
         // In-app update: latest GitHub release of this repository
         buildConfigField("String", "UPDATE_API", "\"https://api.github.com/repos/rolfwalker71-commits/AndroidNutrisight/releases/latest\"")
