@@ -11,3 +11,8 @@
 }
 -dontwarn org.slf4j.**
 -dontwarn com.gemalto.jp2.**
+# ML Kit (barcode scanner) finds its components by reflection. Without these rules R8 strips their constructors and
+# BarcodeScanning.getClient() throws a NullPointerException in release builds.
+-keep class * implements com.google.firebase.components.ComponentRegistrar { <init>(); }
+-keep class com.google.mlkit.** { *; }
+-keep class com.google.android.gms.internal.mlkit_** { *; }
